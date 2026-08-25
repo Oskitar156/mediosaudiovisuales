@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Medios Audiovisuales — Reto Interactivo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Fraunces:ital,wght@0,600;0,900;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- BARRA DE NAVEGACIÓN -->
+<nav id="navbar" class="navbar hidden">
+  <div class="nav-brand">📡 <span>M.A. RETO</span></div>
+  <div class="nav-links">
+    <button class="nav-btn" data-nav="roulette">🏠 Inicio</button>
+    <button class="nav-btn" data-nav="roulette">🎯 Ruleta</button>
+    <button class="nav-btn" data-nav="games">🎮 Juegos</button>
+    <button class="nav-btn" data-nav="scoreboard">🏆 Marcador</button>
+    <button class="nav-btn nav-danger" id="btnReset">🔄 Reiniciar</button>
+  </div>
+  <button id="soundToggle" class="sound-toggle" aria-label="Sonido">🔊 SONIDO: ACTIVADO</button>
+</nav>
+
+<!-- MINI MARCADOR PERMANENTE -->
+<div id="miniScoreboard" class="mini-scoreboard hidden"></div>
+
+<main id="app">
+
+  <!-- ============ PANTALLA 0: SETUP EQUIPOS ============ -->
+  <section id="screen-setup" class="screen active">
+    <div class="setup-wrap">
+      <p class="eyebrow">Configuración inicial</p>
+      <h1 class="title-huge">MEDIOS AUDIOVISUALES<br><span class="accent">RETO INTERACTIVO</span></h1>
+      <p class="subtitle">Registra los nombres de los 8 equipos para comenzar</p>
+      <div id="teamInputs" class="team-inputs"></div>
+      <button id="btnStart" class="btn btn-primary btn-xl">🎯 IR A LA RULETA</button>
+    </div>
+  </section>
+
+  <!-- ============ PANTALLA 1: RULETA DE EQUIPOS ============ -->
+  <section id="screen-roulette" class="screen">
+    <div class="roulette-wrap">
+      <p class="eyebrow">Pantalla 1</p>
+      <h1 class="title-huge">¿QUÉ EQUIPO <span class="accent">COMIENZA?</span></h1>
+      <p class="subtitle">Gira la ruleta para elegir al equipo que jugará</p>
+
+      <div class="roulette-stage">
+        <div class="pointer">▼</div>
+        <svg id="wheelTeams" class="wheel" viewBox="0 0 400 400"></svg>
+        <div id="wheelCenterTeams" class="wheel-center">🎬</div>
+      </div>
+
+      <button id="btnSpinTeams" class="btn btn-primary btn-xl">🎯 GIRAR RULETA</button>
+
+      <div id="teamResult" class="team-result hidden"></div>
+
+      <button id="btnPlay" class="btn btn-success btn-xl hidden">🎮 JUGAR</button>
+
+      <div class="turns-status">
+        <h3>Estado de participación</h3>
+        <div id="turnsList" class="turns-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PANTALLA 2: TURNO ============ -->
+  <section id="screen-turn" class="screen">
+    <div class="turn-wrap">
+      <p class="eyebrow">Pantalla 2</p>
+      <h2 id="turnTeamName" class="title-huge accent">EQUIPO X</h2>
+      <p class="subtitle">¡Es tu turno! Elige un reto para poner a prueba a tu equipo.</p>
+      <button id="btnGoGames" class="btn btn-primary btn-xl">🎮 ELEGIR RETO</button>
+    </div>
+  </section>
+
+  <!-- ============ PANTALLA 3: ELIGE TU RETO ============ -->
+  <section id="screen-games" class="screen">
+    <div class="games-wrap">
+      <p class="eyebrow">Pantalla 3</p>
+      <h1 class="title-huge">ELIGE TU <span class="accent">RETO</span></h1>
+      <p id="gamesTeamLabel" class="team-badge">Equipo seleccionado: —</p>
+      <div class="games-grid" id="gamesGrid">
+        <div class="game-card" data-game="g1" style="--gc:#ff6b4a"><span class="gicon">🎲</span><h3>Parqués Audiovisual</h3><p>Lanza el dado y avanza respondiendo preguntas</p></div>
+        <div class="game-card" data-game="g2" style="--gc:#3fb6a8"><span class="gicon">✋</span><h3>Stop Audiovisual</h3><p>Completa las categorías con la letra asignada</p></div>
+        <div class="game-card" data-game="g3" style="--gc:#f2b134"><span class="gicon">🏃</span><h3>Carrera de Recursos</h3><p>Elige el recurso ideal antes de que se acabe el tiempo</p></div>
+        <div class="game-card" data-game="g4" style="--gc:#e8558a"><span class="gicon">🎭</span><h3>Adivina el Recurso</h3><p>Represéntalo con gestos y que tu equipo adivine</p></div>
+        <div class="game-card" data-game="g5" style="--gc:#7c6ef2"><span class="gicon">🧩</span><h3>Arma el Recurso</h3><p>Ordena las etapas de creación de un recurso</p></div>
+        <div class="game-card" data-game="g6" style="--gc:#2fb872"><span class="gicon">🚦</span><h3>¿Enseña o Entretiene?</h3><p>Decide la intención pedagógica de cada situación</p></div>
+        <div class="game-card" data-game="g7" style="--gc:#ff9f4a"><span class="gicon">🎡</span><h3>Ruleta Multimedia</h3><p>Gira y enfrenta un reto sorpresa</p></div>
+        <div class="game-card" data-game="g8" style="--gc:#ff4a6a"><span class="gicon">🎬</span><h3>Crea en 3 Minutos</h3><p>Diseña una idea educativa contrarreloj</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PANTALLA 4-6: JUEGO ACTIVO ============ -->
+  <section id="screen-game" class="screen">
+    <div class="game-wrap">
+      <div class="game-topbar">
+        <button class="btn btn-ghost" id="btnBackToGames">← Volver a retos</button>
+        <h2 id="gameTitle">JUEGO</h2>
+        <button class="btn btn-success" id="btnEndTurn">✅ Finalizar turno</button>
+      </div>
+      <div id="gameContainer" class="game-container"></div>
+    </div>
+  </section>
+
+  <!-- ============ MARCADOR ============ -->
+  <section id="screen-scoreboard" class="screen">
+    <div class="scoreboard-wrap">
+      <p class="eyebrow">Marcador global</p>
+      <h1 class="title-huge">🏆 <span class="accent">CLASIFICACIÓN</span></h1>
+      <div id="scoreboardList" class="scoreboard-list"></div>
+    </div>
+  </section>
+
+  <!-- ============ FINAL ============ -->
+  <section id="screen-final" class="screen">
+    <div class="final-wrap">
+      <h1 class="title-huge">🏆 <span class="accent">¡TODOS LOS EQUIPOS<br>HAN PARTICIPADO!</span></h1>
+      <div id="finalList" class="scoreboard-list"></div>
+      <button id="btnNewGame" class="btn btn-primary btn-xl">🔄 NUEVA PARTIDA</button>
+    </div>
+  </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
